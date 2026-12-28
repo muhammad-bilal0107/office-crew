@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Office Crew - Employee Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main id="login" class="login">
+    <div class="login-box">
+      <p class="eyebrow">Employee Management System</p>
+      <h1>Office Crew</h1>
+      <p class="muted">Prototype: choose a user. No password is needed.</p>
+      <label>Employee <select id="loginEmployee"></select></label>
+      <button class="btn primary wide" id="employeeLogin">Enter as employee</button>
+      <button class="btn wide" id="bossLogin">Enter as boss</button>
+    </div>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <aside class="sidebar">
+      <strong class="brand">Office Crew</strong>
+      <nav id="menu" aria-label="Main menu"></nav>
+      <button class="btn small" id="themeBtn">Light theme</button>
+      <button class="btn small" id="logoutBtn">Log out</button>
+    </aside>
+    <main class="content">
+      <h2 id="pageTitle"></h2>
+      <div id="page"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toastText"></span>
+    <button class="btn small" id="undoBtn" hidden>Undo</button>
+  </div>
+
+  <!-- Order matters: each file uses the ones above it -->
+  <script src="js/rules.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/graphics.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

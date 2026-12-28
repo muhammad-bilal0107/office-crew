@@ -1,0 +1,7 @@
+{
+  "name": "office-crew",
+  "version": "2.0.0",
+  "description": "Employee Management System: attendance, tasks, staff and salary",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
