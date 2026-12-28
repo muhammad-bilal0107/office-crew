@@ -1,0 +1,91 @@
+/* Colours are kept in one place, so every page looks the same (consistency) */
+:root {
+  --bg: #0b0d12;
+  --panel: #171b24;
+  --line: #2b3240;
+  --text: #f2f5f7;
+  --muted: #b9c2ce;
+  --mint: #5fe6c8;
+  --violet: #b3a8f8;
+  --amber: #f0b95a;
+  --red: #ff8f8f;
+  --on-mint: #0b0d12;
+}
+[data-theme="light"] {
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --line: #cfd6de;
+  --text: #14181f;
+  --muted: #4a5564;
+  --mint: #0b7a65;
+  --violet: #5a48c2;
+  --amber: #8a5a00;
+  --red: #b3261e;
+  --on-mint: #ffffff;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 Arial, sans-serif; }
+h1, h2, h3 { margin: 0 0 8px; line-height: 1.2; }
+p { margin: 0 0 12px; }
+.muted { color: var(--muted); }
+.eyebrow { color: var(--mint); font-weight: bold; }
+
+/* Big filled button = looks clickable (affordance), easy to hit (Fitts's law) */
+.btn {
+  min-height: 48px; padding: 10px 20px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit;
+}
+.btn:hover { border-color: var(--mint); }
+.btn:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+.btn.primary { background: var(--mint); color: var(--on-mint); border-color: var(--mint); font-weight: bold; }
+.btn.small { min-height: 40px; padding: 6px 14px; }
+.btn.wide { width: 100%; margin-top: 12px; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.login-box { width: 100%; max-width: 420px; background: var(--panel); padding: 32px; border-radius: 20px; border: 1px solid var(--line); }
+
+.app { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+.sidebar { padding: 24px 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.brand { font-size: 20px; padding: 0 12px 8px; }
+#menu { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+#menu button { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 10px; background: none; color: var(--muted); font: inherit; text-align: left; cursor: pointer; }
+#menu button:hover { background: var(--panel); }
+#menu button[aria-current="page"] { background: var(--panel); color: var(--mint); font-weight: bold; }
+#menu svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.content { padding: 32px; max-width: 1100px; }
+
+/* Cards: same shape and border for related things (Gestalt grouping) */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+.grid .card { margin: 0; }
+.big { font-size: 34px; font-weight: bold; margin: 0; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.row:first-of-type { border-top: 0; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.good { color: var(--mint); } .warn { color: var(--amber); } .bad { color: var(--red); }
+
+/* Moving the bar uses scaleX: a scaling transformation */
+.bar { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; margin: 8px 0; }
+.bar div { height: 100%; background: var(--mint); transform-origin: left; transition: transform .4s; }
+
+label { display: block; margin-bottom: 12px; }
+input, select { width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+canvas { max-width: 100%; display: block; }
+
+
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; background: var(--panel); border: 1px solid var(--mint); border-radius: 14px; padding: 12px 20px; max-width: calc(100vw - 32px); }
+
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
+  #menu { flex-direction: row; flex-wrap: wrap; }
+  .content { padding: 20px 16px 96px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.form-error { color: var(--red); font-weight: bold; min-height: 24px; margin: 0 0 8px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 16px; }
+.pill { border: 1px solid currentColor; border-radius: 999px; padding: 2px 12px; font-size: 14px; }
